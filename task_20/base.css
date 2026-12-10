@@ -1,0 +1,20 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-test: silver;
+    --color-sell-procent: #1ABC9C;
+    --color-sell-rub: #FFC736;
+    --color-bg-card: #357EFE;
+    --color-primary: #000000;
+    --color-secondary: #ffffff;
+    --color-description: #4E5D7C80;
+    --color-item: #4E5D7C;
+}
+
+body {
+    margin: 0px;
+    padding: 0px;
+    background-color: var(--color-test);
+}
