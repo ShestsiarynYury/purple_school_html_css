@@ -56,7 +56,9 @@
 
 /* card-row */
 .card-row {
-    display: flex;
+    display: grid; 
+    grid-template-columns: 1fr auto; 
+    align-items: center; 
 }
 
 /* sell-procent */
