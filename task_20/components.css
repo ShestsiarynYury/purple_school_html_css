@@ -1,0 +1,94 @@
+.part-label {
+    font-weight: 600;
+    size: 48px;
+    text-align: center;
+    color: var(--color-primary);
+}
+
+.sub-part-label {
+    font-weight: 500;
+    size: 17px;
+    text-align: center;
+    margin-top: 24px;
+    opacity: 50%;
+}
+
+/* cards */
+
+.cards {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 510px);
+    justify-items: center;
+    gap: 24px;
+}
+
+/* card */
+.card {
+    width: 370px;
+    height: 510px;
+    border-radius: 16px;
+    padding: 16px 8px 16px 8px;
+    background-color: var(--color-secondary);
+}
+
+.card_show {
+    background-color: var(--color-bg-card);
+    color: var(--color-secondary);
+}
+
+.card__content {
+    padding: 40px 48px 40px 48px;
+}
+
+.card-sell {
+
+}
+
+.card__label-mounth {
+    font-weight: 800;
+    font-size: 38px;
+}
+
+.card__description {
+
+}
+
+/* card-row */
+.card-row {
+    display: flex;
+}
+
+/* sell-procent */
+.sell-procent {
+    background-color: var(--color-sell-procent);
+    color: var(--color-secondary);
+    padding: 4px 16px 4px 16px;
+    border-radius: 8px;
+}
+
+/* sell-cost */
+.sell-rub {
+    background-color: var(--color-sell-rub);
+    color: var(--color-secondary);
+    padding: 4px 16px 4px 16px;
+    border-radius: 8px;
+}
+
+/* card-btn */
+.card-btn {
+    width: 290px;
+    height: 48px;
+    border-radius: 16px;
+    padding: 16px 8px 16px 8px;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 80%;
+    background-color: var(--color-bg-card);
+    color: var(--color-secondary);
+}
+
+card-btn_show {
+    color: var(--color-bg-card);
+    background-color: var(--color-secondary);
+}
