@@ -1,0 +1,9 @@
+<svg width="176" height="32" viewBox="0 0 176 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visa, Mastercard, МИР">
+  <g font-family="Montserrat, 'Segoe UI', Arial, sans-serif" fill="#FFFFFF">
+    <text x="0" y="23" font-size="22" font-weight="800" font-style="italic" letter-spacing="-1" fill-opacity="0.72">VISA</text>
+    <circle cx="72" cy="13" r="9.5" fill-opacity="0.72"/>
+    <circle cx="86" cy="13" r="9.8" fill-opacity="0.42"/>
+    <text x="79" y="31" font-size="5.4" font-weight="600" text-anchor="middle" fill-opacity="0.65">mastercard</text>
+    <text x="116" y="23" font-size="22" font-weight="800" letter-spacing="-0.8" fill-opacity="0.72">МИР</text>
+  </g>
+</svg>

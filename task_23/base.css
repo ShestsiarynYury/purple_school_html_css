@@ -1,0 +1,250 @@
+/* ==========================================================================
+   FINIO landing — base styles, design tokens and shared layout utilities
+   Methodology: BEM (block / block__element / block--modifier)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    /* Brand & surface colors */
+    --color-primary: #357EFE;
+    --color-primary-dark: #2368E6;
+    --color-primary-pale: #ECF3FF;
+    --color-primary-soft: rgba(53, 126, 254, 0.12);
+
+    --color-accent-green: #1ABC9C;
+    --color-accent-yellow: #FFC736;
+    --color-accent-orange: #FF8A3D;
+
+    --color-chart-green: #27AE60;
+    --color-chart-red: #EA6255;
+
+    --color-white: #FFFFFF;
+    --color-background: #FFFFFF;
+    --color-background-dark: #1A1D25;
+    --color-surface-muted: #F6F8FC;
+
+    --color-text: #14171F;
+    --color-text-muted: #4E5D7C;
+    --color-text-muted-soft: rgba(78, 93, 124, 0.72);
+    --color-text-muted-faint: rgba(78, 93, 124, 0.5);
+    --color-white-soft: rgba(255, 255, 255, 0.86);
+    --color-white-muted: rgba(255, 255, 255, 0.7);
+    --color-white-faint: rgba(255, 255, 255, 0.45);
+    --color-white-border: rgba(255, 255, 255, 0.18);
+
+    --color-border: #E7EDF5;
+    --color-border-light: #EFF3F8;
+
+    /* Typography */
+    --font-family-base: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-size-base: 17px;
+    --font-size-small: 15px;
+    --font-size-xs: 13px;
+    --font-size-button: 16px;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+    /* Layout */
+    --container-max: 1160px;
+    --container-max-wide: 1320px;
+    --container-padding: 24px;
+    --header-height: 88px;
+    --section-space: 96px;
+    --section-space-mobile: 56px;
+
+    /* Radii */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-card: 0 18px 44px rgba(31, 45, 74, 0.1);
+    --shadow-card-soft: 0 12px 30px rgba(31, 45, 74, 0.07);
+    --shadow-card-blue: 0 22px 44px rgba(53, 126, 254, 0.3);
+    --shadow-button: 0 10px 24px rgba(10, 34, 84, 0.16);
+
+    /* Motion */
+    --transition-base: 0.2s ease;
+    --transition-slow: 0.35s ease;
+
+    /* Decorative hero slant */
+    --slant-angle: -7deg;
+    --slant-top: 61%;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+    margin: 0;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    padding: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+}
+
+address {
+    font-style: normal;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+}
+
+/* Shared layout utilities */
+
+.container {
+    width: 100%;
+    max-width: calc(var(--container-max) + var(--container-padding) * 2);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.container--wide {
+    max-width: calc(var(--container-max-wide) + var(--container-padding) * 2);
+}
+
+.section-heading {
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    text-align: center;
+}
+
+.section-subtitle {
+    max-width: 720px;
+    margin: 20px auto 0;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.55;
+    color: var(--color-text-muted-soft);
+    text-align: center;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.section-heading--light {
+    color: var(--color-white);
+}
+
+.section-subtitle--light {
+    color: var(--color-white-soft);
+}
+
+@media (max-width: 640px) {
+    :root {
+        --container-padding: 16px;
+        --font-size-base: 14px;
+        --font-size-small: 13px;
+        --font-size-xs: 12px;
+    }
+
+    .section-heading {
+        font-size: 24px;
+        line-height: 1.25;
+        text-align: left;
+        letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+        margin-top: 12px;
+        font-size: 12px;
+        line-height: 1.55;
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

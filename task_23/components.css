@@ -1,0 +1,833 @@
+/* ==========================================================================
+   FINIO landing — reusable BEM components
+   Blocks: button, tariff-card, check-list, contacts, comparison, expense-board,
+           devices
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Button
+   -------------------------------------------------------------------------- */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border: 0;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button--light {
+    color: var(--color-primary);
+    background-color: var(--color-white);
+    box-shadow: 0 8px 22px rgba(10, 34, 84, 0.12);
+}
+
+.button--light:hover {
+    background-color: var(--color-primary-pale);
+}
+
+.button--primary {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    box-shadow: 0 10px 22px rgba(53, 126, 254, 0.24);
+}
+
+.button--primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.button--sm {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Tariff card
+   -------------------------------------------------------------------------- */
+.tariff-card {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.tariff-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 52px rgba(31, 45, 74, 0.14);
+}
+
+.tariff-card__body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 32px 32px 28px;
+}
+
+.tariff-card__badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.35;
+    color: var(--color-white);
+    background-color: var(--color-accent-green);
+}
+
+.tariff-card__title {
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.tariff-card__description {
+    min-height: 63px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: var(--color-text-muted-soft);
+}
+
+.tariff-card__rows {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+    margin-bottom: 28px;
+}
+
+.tariff-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-border);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.tariff-row__label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted-soft);
+}
+
+.tariff-row__value {
+    flex-shrink: 0;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tariff-row__highlight {
+    display: inline-flex;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.4;
+    color: var(--color-white);
+    background-color: var(--color-accent-yellow);
+}
+
+.tariff-card__button {
+    margin-top: auto;
+}
+
+.tariff-card--featured {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    box-shadow: var(--shadow-card-blue);
+}
+
+.tariff-card--featured:hover {
+    box-shadow: 0 28px 56px rgba(53, 126, 254, 0.36);
+}
+
+.tariff-card--featured .tariff-card__title,
+.tariff-card--featured .tariff-row__value {
+    color: var(--color-white);
+}
+
+.tariff-card--featured .tariff-card__description,
+.tariff-card--featured .tariff-row__label {
+    color: var(--color-white-soft);
+}
+
+.tariff-card--featured .tariff-row {
+    border-top-color: var(--color-white-border);
+}
+
+@media (max-width: 1024px) {
+    .tariff-card__body {
+        padding: 28px 24px 24px;
+    }
+
+    .tariff-card__title {
+        font-size: 28px;
+    }
+
+    .tariff-card__description {
+        min-height: 63px;
+    }
+}
+
+@media (max-width: 640px) {
+    .tariff-card {
+        border-radius: 16px;
+    }
+
+    .tariff-card__body {
+        padding: 22px 18px 20px;
+    }
+
+    .tariff-card__badge {
+        margin-bottom: 10px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 10px;
+    }
+
+    .tariff-card__title {
+        font-size: 22px;
+    }
+
+    .tariff-card__description {
+        min-height: 0;
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .tariff-card__rows {
+        margin-top: 14px;
+        margin-bottom: 18px;
+    }
+
+    .tariff-row {
+        gap: 8px;
+        padding: 10px 0;
+        font-size: 12px;
+    }
+
+    .tariff-row__highlight {
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+
+    .button--sm {
+        min-height: 40px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Check list (Excel vs FINIO, footer feature lists)
+   -------------------------------------------------------------------------- */
+.check-list__title {
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    color: var(--color-white);
+}
+
+.check-list__items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.check-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.45;
+    color: var(--color-white-soft);
+}
+
+.check-list__icon {
+    display: inline-flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    color: var(--color-white);
+}
+
+.check-list__icon--minus::before {
+    content: "";
+    width: 7px;
+    height: 1.5px;
+    border-radius: 1px;
+    background-color: currentColor;
+}
+
+.check-list__icon--check::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+
+@media (max-width: 640px) {
+    .check-list__title {
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+    .check-list__items {
+        gap: 9px;
+    }
+
+    .check-list__item {
+        gap: 9px;
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .check-list__icon {
+        flex-basis: 14px;
+        width: 14px;
+        height: 14px;
+        margin-top: 2px;
+        border-width: 1.2px;
+    }
+
+    .check-list__icon--minus::before {
+        width: 5px;
+        height: 1.2px;
+    }
+
+    .check-list__icon--check::after {
+        width: 3px;
+        height: 6px;
+        border-width: 1.2px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Contacts (support section)
+   -------------------------------------------------------------------------- */
+.contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.contacts__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    font-size: 16px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    color: var(--color-white);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.contacts__link:hover {
+    opacity: 0.85;
+    transform: translateX(2px);
+}
+
+.contacts__icon {
+    display: inline-flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--color-primary);
+    background-color: var(--color-white);
+}
+
+.contacts__icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 640px) {
+    .contacts {
+        gap: 11px;
+        margin-top: 20px;
+    }
+
+    .contacts__link {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .contacts__icon {
+        flex-basis: 26px;
+        width: 26px;
+        height: 26px;
+    }
+
+    .contacts__icon svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Comparison windows (Excel screenshot + FINIO dashboard)
+   -------------------------------------------------------------------------- */
+.comparison {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 1160px;
+    margin: 44px auto 0;
+}
+
+.comparison__window {
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: var(--color-white);
+    box-shadow: 0 20px 44px rgba(8, 30, 78, 0.3);
+}
+
+.comparison__window img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.comparison__window--excel {
+    position: relative;
+    z-index: 1;
+    width: 53%;
+    margin-top: 18px;
+}
+
+.comparison__window--excel img {
+    aspect-ratio: 439 / 255;
+    object-fit: cover;
+}
+
+.comparison__window--finio {
+    position: relative;
+    z-index: 2;
+    width: 52%;
+    margin-left: -5%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.comparison__window--finio img {
+    aspect-ratio: 790 / 501;
+    object-fit: cover;
+    object-position: top left;
+}
+
+@media (max-width: 640px) {
+    .comparison {
+        margin-top: 26px;
+    }
+
+    .comparison__window {
+        border-radius: 8px;
+        box-shadow: 0 10px 24px rgba(8, 30, 78, 0.28);
+    }
+
+    .comparison__window--excel {
+        width: 56%;
+        margin-top: 12px;
+    }
+
+    .comparison__window--finio {
+        width: 56%;
+        margin-left: -12%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Expense board (feature 4 illustration)
+   -------------------------------------------------------------------------- */
+.expense-board {
+    position: relative;
+    width: min(100%, 430px);
+    margin-inline: auto;
+    padding: 8px 0 24px;
+}
+
+.expense-board__table {
+    padding: 18px 14px;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-card-soft);
+}
+
+.expense-board__row {
+    display: grid;
+    grid-template-columns: 1.55fr repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    align-items: center;
+    padding: 7px 4px;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 9px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.expense-board__row:last-child {
+    border-bottom: 0;
+}
+
+.expense-board__row--head {
+    padding-bottom: 9px;
+    font-size: 8px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.02em;
+    color: var(--color-text-muted-faint);
+    text-transform: uppercase;
+}
+
+.expense-board__row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.expense-board__row span:not(:first-child) {
+    text-align: right;
+}
+
+.expense-board__cell--green {
+    color: var(--color-chart-green);
+}
+
+.expense-board__cell--red {
+    color: var(--color-chart-red);
+}
+
+.expense-board__callout {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 22px;
+    border-radius: 14px;
+    background-color: var(--color-white);
+    box-shadow: 0 16px 34px rgba(31, 45, 74, 0.16);
+    white-space: nowrap;
+    transform: translate(-18%, -54%);
+}
+
+.expense-board__sum {
+    font-size: 24px;
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-accent-orange);
+}
+
+@media (max-width: 640px) {
+    .expense-board {
+        width: min(100%, 330px);
+        padding-bottom: 12px;
+    }
+
+    .expense-board__table {
+        padding: 10px 7px;
+        border-radius: 10px;
+    }
+
+    .expense-board__row {
+        gap: 2px;
+        padding: 4px 2px;
+        font-size: 6px;
+    }
+
+    .expense-board__row--head {
+        padding-bottom: 5px;
+        font-size: 5px;
+    }
+
+    .expense-board__callout {
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        transform: translate(-34%, -55%);
+    }
+
+    .expense-board__sum {
+        font-size: 17px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Devices illustration (mobile app section)
+   -------------------------------------------------------------------------- */
+.devices {
+    position: relative;
+    width: min(100%, 780px);
+    aspect-ratio: 780 / 470;
+    margin: 44px auto 0;
+    container-type: inline-size;
+}
+
+.devices::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 17%;
+    width: 60%;
+    height: 3cqw;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(31, 45, 74, 0.16), transparent 70%);
+    filter: blur(0.8cqw);
+    z-index: -1;
+}
+
+.devices__monitor {
+    position: absolute;
+    top: 1cqw;
+    left: 18%;
+    width: 64%;
+}
+
+.devices__monitor-screen {
+    position: relative;
+    aspect-ratio: 16 / 9.6;
+    overflow: hidden;
+    border: 0.9cqw solid #EEF1F6;
+    border-radius: 1.5cqw 1.5cqw 0.6cqw 0.6cqw;
+    background-color: var(--color-white);
+    box-shadow: 0 2.2cqw 4.4cqw rgba(31, 45, 74, 0.14);
+}
+
+.devices__monitor-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+}
+
+.devices__monitor-stand {
+    width: 8cqw;
+    height: 3.4cqw;
+    margin-inline: auto;
+    background: linear-gradient(180deg, #F4F6FA, #E5EAF2);
+}
+
+.devices__monitor-base {
+    width: 25cqw;
+    height: 1.5cqw;
+    margin-inline: auto;
+    border-radius: var(--radius-pill);
+    background-color: #E8EDF4;
+    box-shadow: 0 1.2cqw 2.2cqw rgba(31, 45, 74, 0.14);
+}
+
+.devices__phone {
+    position: absolute;
+    bottom: 0;
+    left: 8%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 15.5%;
+    aspect-ratio: 15.5 / 33;
+    padding: 0.8cqw 0.7cqw 1.2cqw;
+    border: 0.35cqw solid #EDF1F6;
+    border-radius: 2.6cqw;
+    background-color: var(--color-white);
+    box-shadow: 0 1.8cqw 3.4cqw rgba(31, 45, 74, 0.2);
+}
+
+.devices__phone-speaker {
+    flex-shrink: 0;
+    width: 3.4cqw;
+    height: 0.4cqw;
+    margin-bottom: 0.6cqw;
+    border-radius: var(--radius-pill);
+    background-color: #D8E0EB;
+}
+
+.devices__phone-screen {
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.5cqw;
+    background-color: var(--color-surface-muted);
+}
+
+.phone-app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    font-family: var(--font-family-base);
+}
+
+.phone-app__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9cqw 0.8cqw 0.7cqw;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+}
+
+.phone-app__logo {
+    font-size: 1.05cqw;
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: 0.02em;
+}
+
+.phone-app__menu {
+    width: 1.2cqw;
+    height: 0.16cqw;
+    border-radius: var(--radius-pill);
+    background-color: currentColor;
+    box-shadow: 0 0.35cqw 0 currentColor, 0 -0.35cqw 0 currentColor;
+}
+
+.phone-app__tabs {
+    display: flex;
+    gap: 0.35cqw;
+    padding: 0.65cqw 0.55cqw;
+    background-color: var(--color-primary-pale);
+}
+
+.phone-app__tab {
+    padding: 0.28cqw 0.45cqw;
+    border-radius: 0.45cqw;
+    font-size: 0.56cqw;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    color: var(--color-primary);
+    background-color: var(--color-white);
+}
+
+.phone-app__tab--active {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+}
+
+.phone-app__amount {
+    margin: 0.8cqw 0.7cqw 0.5cqw;
+    font-size: 1.25cqw;
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.2;
+    color: var(--color-text);
+    text-align: center;
+}
+
+.phone-app__rows {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.45cqw;
+    padding: 0 0.7cqw;
+}
+
+.phone-app__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45cqw 0.55cqw;
+    border-radius: 0.45cqw;
+    background-color: var(--color-white);
+    box-shadow: 0 0.15cqw 0.3cqw rgba(31, 45, 74, 0.05);
+}
+
+.phone-app__row-line {
+    display: block;
+    width: 3.4cqw;
+    height: 0.32cqw;
+    border-radius: var(--radius-pill);
+    background-color: #DCE4EE;
+}
+
+.phone-app__row-amount {
+    display: block;
+    width: 1.9cqw;
+    height: 0.4cqw;
+    border-radius: var(--radius-pill);
+    background-color: #9DBCF9;
+}
+
+.phone-app__row--expense .phone-app__row-amount {
+    background-color: #F2A8A0;
+}
+
+.phone-app__actions {
+    display: flex;
+    gap: 0.35cqw;
+    margin-top: auto;
+    padding: 0.55cqw;
+    background-color: var(--color-white);
+}
+
+.phone-app__chip {
+    flex: 1;
+    height: 1.25cqw;
+    border-radius: 0.4cqw;
+    background-color: var(--color-primary);
+}
+
+.phone-app__chip--orange {
+    background-color: var(--color-accent-orange);
+}
+
+@media (max-width: 640px) {
+    .devices {
+        margin-top: 24px;
+    }
+}
